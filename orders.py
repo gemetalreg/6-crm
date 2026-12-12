@@ -52,8 +52,8 @@ def create_order(
 
 def list_orders(status: OrderStatusType | None = None) -> list[OrderDict]:
     if status is None:
-        return list(orders)
-    return [order for order in orders if order["status"] == status]
+        return [OrderDict(order) for order in orders]
+    return [OrderDict(order) for order in orders if order["status"] == status]
 
 
 def edit_order(
