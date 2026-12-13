@@ -1,8 +1,9 @@
-from datetime import date, datetime
+from datetime import date
 from typing import Literal, TypedDict
 
-OrderStatusType = Literal["new", "in_progress", "done", "cancelled"]
+from utils.validators import END_ORDERS_STATUS, VALID_ORDERS_STATUS
 
+OrderStatusType = Literal["new", "in_progress", "done", "cancelled"]
 
 class OrderDict(TypedDict):
     id: int
@@ -11,7 +12,7 @@ class OrderDict(TypedDict):
     email: str
     status: OrderStatusType
     tags: set[str]
-    created_at: str
+    created_at: date | None
     due: date | None
     closed_at: date | None
 
@@ -31,7 +32,10 @@ def create_order(
 ) -> OrderDict:
     global _next_id
 
-    closed_at = date.today() if status in ("done", "cancelled") else None
+    closed_at = date.today() if status in END_ORDERS_STATUS else None
+
+    if status not in VALID_ORDERS_STATUS:
+        raise ValueError(f'Status must be one of: {VALID_ORDERS_STATUS}')
 
     new_order: OrderDict = {
         "id": _next_id,
@@ -40,7 +44,7 @@ def create_order(
         "email": email,
         "status": status,
         "tags": set(tags) if tags is not None else set(),
-        "created_at": datetime.now().isoformat(timespec="seconds"),
+        "created_at": date.today(),
         "due": due,
         "closed_at": closed_at,
     }
@@ -87,7 +91,7 @@ def edit_order(
             # Автоматическое проставление/сброс даты закрытия при смене статуса
             if status is not None and status != order["status"]:
                 order["status"] = status
-                if status in ("done", "cancelled"):
+                if status in END_ORDERS_STATUS:
                     order["closed_at"] = date.today()
                 else:
                     order["closed_at"] = None
