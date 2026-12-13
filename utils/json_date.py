@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 
 
 def format_date(d: date) -> str:
@@ -6,4 +6,4 @@ def format_date(d: date) -> str:
 
 
 def parse_date(date_str) -> date:
-    return date.strptime(date_str, "%Y-%m-%d")
+    return datetime.strptime(date_str, "%Y-%m-%d").date()

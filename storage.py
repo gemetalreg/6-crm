@@ -1,6 +1,8 @@
 import json
+
 from orders import OrderDict
 from utils.json_date import format_date, parse_date
+
 
 def load():
     path_file = "orders.json"
@@ -24,9 +26,9 @@ def load():
                 "amount": float(el["amount"]),
                 "email": el["email"],
                 "status": el["status"],
-                "tags": set(el),
+                "tags": set(el["tags"]),
                 "created_at": parse_date(el["created_at"]) if el["created_at"] else None,
-                "due": parse_date(el["creatdueed_at"]) if el["due"] else None,
+                "due": parse_date(el["due"]) if el["due"] else None,
                 "closed_at": parse_date(el["closed_at"]) if el["closed_at"] else None
             }
             items.append(item)
@@ -42,6 +44,7 @@ def save(items: list[OrderDict]):
         d = {}
         d["id"] = item["id"]
         d["title"] = item["title"]
+        d["amount"] = item["amount"]
         d["email"] = item["email"]
         d["status"] = item["status"]
         d["tags"] = list(item["tags"])
