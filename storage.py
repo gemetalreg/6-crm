@@ -1,4 +1,5 @@
 import json
+import uuid
 
 from orders import OrderDict
 from utils.json_date import format_date, parse_date
@@ -22,7 +23,7 @@ def load() -> list[OrderDict]:
     for el in raw:
         try:
             item : OrderDict = {
-                "id": int(el["id"]),
+                "id": str(uuid.uuid4()),
                 "title": el["title"],
                 "amount": float(el["amount"]),
                 "email": el["email"],

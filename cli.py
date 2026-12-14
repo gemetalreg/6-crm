@@ -4,10 +4,11 @@ from datetime import datetime, date
 
 from orders import OrderDict, OrderStatusType, create_order
 from storage import load, save
+from utils.json_date import parse_date
 from utils.validators import END_ORDERS_STATUS
 
 
-def find_order(orders: list[OrderDict], order_id: int) -> OrderDict | None:
+def find_order(orders: list[OrderDict], order_id: str) -> OrderDict | None:
     for order in orders:
         if order["id"] == order_id:
             return order
@@ -137,7 +138,7 @@ def cmd_tags(args: argparse.Namespace) -> None:
 
 
 def cmd_status(args: argparse.Namespace) -> None:
-    orders = []
+    orders = load()
     order = find_order(orders, args.id)
 
     if not order:
@@ -176,7 +177,7 @@ def main() -> None:
         "--amount", required=True, type=float, help="Сумма заказа"
     )
     p_add.add_argument("--email", required=True, help="Email клиента")
-    p_add.add_argument("--due", help="Срок выполнения (YYYY-MM-DD)")
+    p_add.add_argument("--due", type=parse_date, help="Срок выполнения (YYYY-MM-DD)")
     p_add.add_argument("--tags", help="Теги через запятую (a,b,c)")
     p_add.set_defaults(func=cmd_add)
 
@@ -191,7 +192,7 @@ def main() -> None:
     p_edit.add_argument("--title", help="Новое название")
     p_edit.add_argument("--amount", type=float, help="Новая сумма")
     p_edit.add_argument("--email", help="Новый email")
-    p_edit.add_argument("--due", help="Новый срок (YYYY-MM-DD)")
+    p_edit.add_argument("--due", type=parse_date, help="Новый срок (YYYY-MM-DD)")
     p_edit.set_defaults(func=cmd_edit)
 
     # tags

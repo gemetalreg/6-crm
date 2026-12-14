@@ -1,12 +1,13 @@
 from datetime import date
 from typing import Literal, TypedDict
+import uuid
 
 from utils.validators import END_ORDERS_STATUS, VALID_ORDERS_STATUS
 
 OrderStatusType = Literal["new", "in_progress", "done", "cancelled"]
 
 class OrderDict(TypedDict):
-    id: int
+    id: str
     title: str
     amount: float
     email: str
@@ -19,8 +20,6 @@ class OrderDict(TypedDict):
 
 # Хранилище заказов в памяти и счетчик ID
 orders: list[OrderDict] = []
-_next_id: int = 1
-
 
 def create_order(
     title: str,
@@ -30,7 +29,6 @@ def create_order(
     tags: set[str] | None = None,
     due: date | None = None,
 ) -> OrderDict:
-    global _next_id
 
     closed_at = date.today() if status in END_ORDERS_STATUS else None
 
@@ -38,7 +36,7 @@ def create_order(
         raise ValueError(f'Status must be one of: {VALID_ORDERS_STATUS}')
 
     new_order: OrderDict = {
-        "id": _next_id,
+        "id": str(uuid.uuid4()),
         "title": title,
         "amount": amount,
         "email": email,
@@ -50,7 +48,6 @@ def create_order(
     }
 
     orders.append(new_order)
-    _next_id += 1
     return new_order
 
 
@@ -101,7 +98,7 @@ def edit_order(
     return None
 
 
-def remove_order(order_id: int) -> bool:
+def remove_order(order_id: str) -> bool:
     for index, order in enumerate(orders):
         if order["id"] == order_id:
             orders.pop(index)
