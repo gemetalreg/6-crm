@@ -4,7 +4,7 @@ from datetime import datetime, date
 
 from orders import OrderDict, OrderStatusType, create_order
 from storage import load, save
-from utils.json_date import parse_date
+from utils.json_date import format_date, parse_date
 from utils.validators import END_ORDERS_STATUS
 
 
@@ -76,10 +76,11 @@ def cmd_list(args: argparse.Namespace) -> None:
             if len(o["title"]) > 20
             else o["title"]
         )
-        due = o["due"] if o["due"] else "-"
+        
+        due_str = format_date(o["due"]) if o["due"] else "-"
         print(
             row_fmt.format(
-                o["id"], title, f"{o['amount']:.2f}", o["status"], due
+                o["id"], title, f"{o['amount']:.2f}", o["status"], due_str
             )
         )
 
