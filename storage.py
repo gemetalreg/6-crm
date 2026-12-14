@@ -2,10 +2,11 @@ import json
 
 from orders import OrderDict
 from utils.json_date import format_date, parse_date
+from utils.validators import DB_FILE
 
 
-def load():
-    path_file = "orders.json"
+def load() -> list[OrderDict]:
+    path_file = DB_FILE
     raw = []
     try:
         with open(path_file, mode="r", encoding="utf-8") as f:
@@ -38,7 +39,7 @@ def load():
 
 
 def save(items: list[OrderDict]):
-    path_file = "orders.json"
+    path_file = DB_FILE
     data = []
     for item in items:
         d = {}
