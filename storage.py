@@ -23,7 +23,7 @@ def load() -> list[OrderDict]:
     for el in raw:
         try:
             item : OrderDict = {
-                "id": str(uuid.uuid4()),
+                "id": el["id"],
                 "title": el["title"],
                 "amount": float(el["amount"]),
                 "email": el["email"],
